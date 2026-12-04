@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="QA Intelligence Hub connects requirements, tests, validation, regression, bugs, and team knowledge in one AI-assisted quality engineering workflow.">
-  <meta name="theme-color" content="#f8fafc">
+  <meta name="theme-color" content="#142448">
   <title>QA Intelligence Hub | AI-assisted quality engineering</title>
   <style>
     :root {
@@ -22,62 +22,79 @@
       --panel-text: #e7edff;
       --panel-muted: #bac8ea;
       --panel-accent: #cde4a5;
-      --radius: 1rem;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    ::selection { background: var(--panel-accent); color: var(--ink); }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
     h1, h2, h3, p, ol, ul, blockquote { margin: 0; }
-    h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
-    h1 { max-width: 12ch; font-size: clamp(2.5rem, 5.7vw, 5.45rem); letter-spacing: -.068em; }
-    h2 { font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.047em; }
-    h3 { font-size: 1.16rem; letter-spacing: -.022em; }
-    a { color: var(--accent); text-underline-offset: .2em; }
-    a:hover { color: var(--accent-hover); }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: .2rem; }
-    a.primary:focus-visible { outline-offset: 5px; border-radius: .5rem; }
-    .wrap { width: min(73rem, calc(100% - 3rem)); margin-inline: auto; }
-    .skip { position: absolute; top: .5rem; left: .5rem; z-index: 1; padding: .6rem .9rem; background: var(--surface); transform: translateY(-160%); }
+    h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+    h1 { max-width: 15ch; font-size: clamp(2.65rem, 5.6vw, 4.85rem); letter-spacing: -.04em; }
+    h2 { font-size: clamp(2rem, 3.8vw, 3.65rem); letter-spacing: -.04em; }
+    h3 { font-size: 1.16rem; letter-spacing: -.02em; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .hero a:focus-visible, .header a:focus-visible { outline-color: var(--panel-accent); }
+    .wrap { width: min(75rem, calc(100% - 4rem)); margin-inline: auto; }
+    .skip { position: absolute; top: .5rem; left: .5rem; z-index: 1; padding: .6rem .9rem; background: var(--surface); transform: translateY(-170%); }
     .skip:focus { transform: none; }
-    .header { background: var(--surface); border-bottom: 1px solid var(--line); }
-    .header-inner, nav { display: flex; align-items: center; gap: .5rem 1.5rem; flex-wrap: wrap; }
-    .header-inner { justify-content: space-between; padding-block: .7rem; }
-    .brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 750; letter-spacing: -.022em; }
-    .mark { display: grid; place-items: center; width: 2rem; height: 2rem; background: var(--accent); color: var(--surface); border-radius: .45rem; font-weight: 700; }
-    nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); font-size: .93rem; font-weight: 650; text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    .hero { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3.25rem, 8vw, 7rem); }
-    .eyebrow { margin-bottom: .85rem; color: var(--accent); font-size: .79rem; line-height: 1.4; letter-spacing: .12em; font-weight: 750; text-transform: uppercase; }
-    .intro { max-width: 46ch; margin-top: 1.3rem; color: var(--muted); font-size: clamp(1rem, 2vw, 1.22rem); }
-    .primary { display: inline-flex; gap: .65rem; align-items: center; min-height: 2.85rem; margin-top: 1.6rem; padding: .65rem .95rem; border-radius: .5rem; background: var(--accent); color: var(--surface); font-weight: 700; text-decoration: none; }
-    .primary:hover { background: var(--accent-hover); color: var(--surface); }
-    .sample { background: var(--panel); color: var(--panel-text); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem); }
-    .sample .eyebrow { color: var(--panel-muted); }
-    .sample h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); letter-spacing: -.033em; }
-    .trace { display: grid; gap: 1rem; list-style: none; padding: 0; margin-top: 1.4rem; }
-    .trace li { padding: .85rem 1rem; border: 1px solid var(--panel-line); border-radius: .6rem; }
-    .trace strong { display: block; color: var(--panel-accent); font-size: .8rem; margin-bottom: .25rem; }
-    .trace p, .trace blockquote { font-size: .94rem; }
-    .section { padding-block: clamp(2.8rem, 6vw, 5rem); border-top: 1px solid var(--line); }
-    .section-intro { max-width: 61ch; color: var(--muted); margin-top: .8rem; }
-    .module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; padding: 0; margin-top: 1.8rem; }
-    .module { padding: clamp(1rem, 2.6vw, 1.5rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-    .module p, .principles p { margin-top: .6rem; color: var(--muted); }
-    .status { display: inline-block; margin-top: .85rem; padding: .16rem .52rem; border-radius: .35rem; background: var(--accent-soft); color: var(--accent); font-size: .77rem; font-weight: 750; }
-    .module:first-child { border-color: var(--accent); }
-    .principles { display: grid; grid-template-columns: 1fr 1.55fr; gap: clamp(1.5rem, 5vw, 4rem); }
-    .principles ul { display: grid; gap: 1.3rem; list-style: none; padding: 0; }
-    footer { padding-block: 1.4rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .91rem; }
 
-    @media (max-width: 54rem) {
-      .hero, .principles { grid-template-columns: 1fr; }
-      .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .header, .hero { background: var(--panel); color: var(--panel-text); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem 1.5rem; padding-block: .85rem; border-bottom: 1px solid var(--panel-line); }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 750; }
+    .mark { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid var(--panel-accent); border-radius: .45rem; }
+    .mark::before { content: ""; width: .7rem; height: .39rem; border: solid var(--panel-accent); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+    nav { display: flex; gap: 0 1.5rem; flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--panel-muted); font-size: .9rem; font-weight: 650; text-decoration: none; }
+    nav a:hover { color: var(--panel-text); text-decoration: underline; }
+
+    .hero-inner { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(3.25rem, 8vw, 7.75rem); }
+    .intro { max-width: 53ch; margin-top: clamp(1.2rem, 3vw, 1.85rem); color: var(--panel-muted); font-size: clamp(1rem, 1.45vw, 1.17rem); }
+    .primary { display: inline-flex; gap: .8rem; align-items: center; min-height: 3rem; margin-top: 1.75rem; padding: .65rem 1rem; border-radius: .4rem; background: var(--panel-accent); color: var(--ink); font-weight: 750; text-decoration: none; }
+    .primary:hover { background: var(--surface); }
+    .primary::after { content: ""; width: .45rem; height: .45rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+    .sample { padding-block: 1.25rem .25rem; border-top: 1px solid var(--panel-line); }
+    .sample h2 { max-width: 23ch; font-size: clamp(1.55rem, 2.65vw, 2.25rem); letter-spacing: -.035em; }
+    .sample-note { margin-top: .45rem; color: var(--panel-muted); font-size: .87rem; }
+    .trace { display: grid; gap: 1.15rem; list-style: none; padding: 0 0 0 1.65rem; margin-top: 1.7rem; position: relative; }
+    .trace li:not(:last-child)::after { content: ""; position: absolute; top: .67rem; bottom: -1.82rem; left: -1.32rem; border-left: 1px solid var(--panel-line); }
+    .trace li { position: relative; }
+    .trace li::before { content: ""; position: absolute; top: .33rem; left: -1.65rem; width: .7rem; height: .7rem; border: 2px solid var(--panel-muted); border-radius: 50%; background: var(--panel); z-index: 1; }
+    .trace li:nth-child(2)::before { border-color: var(--panel-accent); background: var(--panel-accent); }
+    .trace strong { display: block; font-size: .85rem; margin-bottom: .18rem; }
+    .trace li:nth-child(2) strong { color: var(--panel-accent); }
+    .trace p, .trace blockquote { color: var(--panel-muted); font-size: .95rem; }
+
+    .section { padding-block: clamp(3.25rem, 7vw, 6.5rem); }
+    .roadmap, .principles { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.64fr); gap: clamp(1.6rem, 6vw, 5rem); align-items: start; }
+    .section-intro { max-width: 41ch; color: var(--muted); margin-top: 1rem; }
+    .module-list, .principles ul { list-style: none; padding: 0; }
+    .module { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: .55rem clamp(1rem, 3vw, 2rem); align-items: start; padding-block: 1.2rem; border-bottom: 1px solid var(--line); }
+    .module:first-child { border-top: 2px solid var(--accent); }
+    .module p, .principles p { color: var(--muted); }
+    .module h3 { padding-top: .13rem; }
+    .status { display: block; margin-top: .37rem; color: var(--accent); font-size: .82rem; font-weight: 750; }
+    .controls { background: var(--accent-soft); }
+    .principles ul { display: grid; gap: 1.15rem; }
+    .principles ul > li { display: grid; gap: .35rem; }
+    footer { padding-block: 1.35rem; color: var(--muted); font-size: .88rem; }
+
+    @media (max-width: 62rem) {
+      .hero-inner { gap: 2.5rem; }
+      .roadmap, .principles { grid-template-columns: 1fr; }
+      .section-intro { max-width: 58ch; }
+    }
+    @media (max-width: 46rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero-inner { grid-template-columns: 1fr; }
+      .header-inner { padding-block: .65rem; }
+      .sample { padding-top: 1.4rem; }
     }
     @media (max-width: 34rem) {
-      .wrap { width: calc(100% - 2rem); }
       .header-inner { align-items: start; flex-direction: column; }
-      nav { column-gap: 1rem; }
-      .module-grid { grid-template-columns: 1fr; }
+      nav { column-gap: 1.1rem; }
+      .module { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -85,7 +102,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="header">
     <div class="wrap header-inner">
-      <span class="brand"><span class="mark" aria-hidden="true">&#10003;</span> QA Intelligence Hub</span>
+      <span class="brand"><span class="mark" aria-hidden="true"></span> QA Intelligence Hub</span>
       <nav aria-label="Page sections">
         <a href="#pilot">Pilot example</a>
         <a href="#modules">Modules</a>
@@ -93,38 +110,45 @@
       </nav>
     </div>
   </header>
-  <main class="wrap" id="main" tabindex="-1">
+  <main id="main" tabindex="-1">
     <div class="hero">
-      <div>
-        <p class="eyebrow">AI-assisted quality engineering</p>
-        <h1>Trace tests and bugs back to requirements.</h1>
-        <p class="intro">QA Intelligence Hub helps testing teams analyze specs, design tests, and decide what to recheck when software changes. AI suggests findings and links them to evidence for testers to review.</p>
-        <a class="primary" href="#modules">Explore the six modules <span aria-hidden="true">↓</span></a>
+      <div class="wrap hero-inner">
+        <div>
+          <h1>Trace tests and bugs back to requirements.</h1>
+          <p class="intro">QA Intelligence Hub helps testing teams analyze specs, design tests, and decide what to recheck when software changes. AI suggests findings and links them to evidence for testers to review.</p>
+          <a class="primary" href="#modules">Explore the six modules</a>
+        </div>
+        <section class="sample" id="pilot" aria-labelledby="pilot-title">
+          <h2 id="pilot-title">From a vague rule to a testable decision</h2>
+          <p class="sample-note">Illustrative example from the Requirement Analyzer pilot</p>
+          <ol class="trace">
+            <li><strong>Source requirement</strong><blockquote>“The system locks the account after several failed sign-in attempts.”</blockquote></li>
+            <li><strong>AI flags a gap</strong><p>How many attempts trigger the lock, and when can the user try again?</p></li>
+            <li><strong>Tester reviews and exports</strong><p>Confirm the rule with the product team, approve the finding, and export it with its source.</p></li>
+          </ol>
+        </section>
       </div>
-      <section class="sample" id="pilot" aria-labelledby="pilot-title">
-        <p class="eyebrow">Requirement Analyzer pilot · Illustrative example</p>
-        <h2 id="pilot-title">From a vague rule to a testable decision</h2>
-        <ol class="trace">
-          <li><strong>Source requirement</strong><blockquote>“The system locks the account after several failed sign-in attempts.”</blockquote></li>
-          <li><strong>AI flags a gap</strong><p>How many attempts trigger the lock, and when can the user try again?</p></li>
-          <li><strong>Tester reviews and exports</strong><p>Confirm the rule with the product team, approve the finding, and export it with its source.</p></li>
-        </ol>
-      </section>
     </div>
 
-    <section class="section" id="modules" aria-labelledby="module-title">
-      <h2 id="module-title">Six modules across the QA lifecycle</h2>
-      <p class="section-intro">The Requirement Analyzer is the pilot. The roadmap adds the other five modules in stages so teams can reuse approved requirements, test cases, and defect evidence across their work.</p>
-      <ul class="module-grid">
+    <section class="section wrap roadmap" id="modules" aria-labelledby="module-title">
+      <div>
+        <h2 id="module-title">Six modules across the QA lifecycle</h2>
+        <p class="section-intro">The Requirement Analyzer is the pilot. The roadmap adds the other five modules in stages so teams can reuse approved requirements, test cases, and defect evidence across their work.</p>
+      </div>
+      <ul class="module-list">
         <li class="module">
-          <h3>Requirement Analyzer</h3>
+          <div>
+            <h3>Requirement Analyzer</h3>
+            <span class="status">Pilot</span>
+          </div>
           <p>Extract business rules, flag ambiguities and contradictions, and turn gaps into questions linked to the source.</p>
-          <span class="status">Pilot</span>
         </li>
         <li class="module">
-          <h3>Test Case Generator</h3>
+          <div>
+            <h3>Test Case Generator</h3>
+            <span class="status">Next in roadmap</span>
+          </div>
           <p>Draft positive, negative, boundary, permission, and regression tests from approved requirements for testers to review.</p>
-          <span class="status">Next in roadmap</span>
         </li>
         <li class="module">
           <h3>API / DB Validator</h3>
@@ -145,13 +169,15 @@
       </ul>
     </section>
 
-    <section class="section principles" id="controls" aria-labelledby="controls-title">
-      <h2 id="controls-title">How teams review and control AI output</h2>
-      <ul>
-        <li><h3>Testers make the decision</h3><p>Testers can edit, approve, or reject AI suggestions before using them in their work.</p></li>
-        <li><h3>Evidence stays attached</h3><p>Findings point back to the relevant source. Analysis, review, approvals, and exports are designed to leave an audit trail.</p></li>
-        <li><h3>Data access follows project permissions</h3><p>The platform is designed around project roles and permissions, with read-only access for business database checks.</p></li>
-      </ul>
+    <section class="section controls" id="controls" aria-labelledby="controls-title">
+      <div class="wrap principles">
+        <h2 id="controls-title">How teams review and control AI output</h2>
+        <ul>
+          <li><h3>Testers make the decision</h3><p>Testers can edit, approve, or reject AI suggestions before using them in their work.</p></li>
+          <li><h3>Evidence stays attached</h3><p>Findings point back to the relevant source. Analysis, review, approvals, and exports are designed to leave an audit trail.</p></li>
+          <li><h3>Data access follows project permissions</h3><p>The platform is designed around project roles and permissions, with read-only access for business database checks.</p></li>
+        </ul>
+      </div>
     </section>
   </main>
   <footer><div class="wrap">QA Intelligence Hub</div></footer>
